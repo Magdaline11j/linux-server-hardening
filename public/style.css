@@ -1,0 +1,256 @@
+/* Matrix Hacker / Cyberpunk Theme */
+:root {
+    --bg-dark: #070a0e;
+    --panel-bg: rgba(10, 15, 20, 0.7);
+    --panel-border: rgba(0, 255, 128, 0.2);
+    --primary-neon: #00ff80;
+    --primary-dim: #008040;
+    --text-main: #e0f0e0;
+    --text-muted: #8a9c8a;
+    --danger-red: #ff3333;
+    --terminal-bg: #050505;
+    
+    --font-ui: 'Inter', sans-serif;
+    --font-mono: 'Fira Code', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-ui);
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Background grid effect */
+.hacker-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+        linear-gradient(var(--panel-border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--panel-border) 1px, transparent 1px);
+    background-size: 30px 30px;
+    opacity: 0.1;
+    z-index: -1;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    border-bottom: 2px solid var(--primary-dim);
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.alert-icon {
+    font-size: 2rem;
+}
+
+h1 {
+    font-family: var(--font-mono);
+    color: var(--primary-neon);
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.blink {
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0, 255, 128, 0.05);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+}
+
+h2 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: white;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+h2::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary-neon);
+    margin-right: 10px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--primary-neon);
+}
+
+.controls-panel p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+/* UI Controls */
+.btn {
+    background: transparent;
+    border: 1px solid var(--primary-neon);
+    color: var(--primary-neon);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 15px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s ease;
+    text-align: center;
+    margin-bottom: 15px;
+    border-radius: 4px;
+}
+
+.btn:hover {
+    background: rgba(0, 255, 128, 0.1);
+    box-shadow: 0 0 15px rgba(0, 255, 128, 0.3);
+}
+
+.btn:active {
+    background: var(--primary-neon);
+    color: black;
+}
+
+.btn.primary-btn {
+    border-width: 2px;
+}
+
+.btn.secondary-btn {
+    border-color: var(--text-muted);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    padding: 10px;
+}
+.btn.secondary-btn:hover {
+    border-color: white;
+    color: white;
+}
+
+.status-summary {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: auto;
+    margin-bottom: 15px;
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+}
+
+.status-item .label { color: var(--text-muted); }
+.status-item .value { color: var(--primary-neon); }
+.status-item .value.inactive { color: var(--danger-red); }
+
+/* Fake Terminal Styling */
+.terminal-panel {
+    padding: 0;
+    overflow: hidden;
+}
+
+.terminal-header {
+    background: #15181e;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #222;
+}
+
+.dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.dot.red { background: #ff5f56; }
+.dot.yellow { background: #ffbd2e; }
+.dot.green { background: #27c93f; }
+
+.terminal-title {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: #666;
+    margin-left: auto;
+}
+
+.terminal-body {
+    background: var(--terminal-bg);
+    flex-grow: 1;
+    padding: 15px;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: #ccc;
+    overflow-y: auto;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+}
+
+.system-msg { color: #888; font-style: italic; }
+
+/* Custom Scrollbar for Terminal */
+.terminal-body::-webkit-scrollbar {
+    width: 8px;
+}
+.terminal-body::-webkit-scrollbar-track {
+    background: var(--terminal-bg);
+}
+.terminal-body::-webkit-scrollbar-thumb {
+    background: var(--primary-dim);
+    border-radius: 4px;
+}

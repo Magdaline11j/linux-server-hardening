@@ -1,0 +1,12 @@
+{
+  "name": "linux-server-hardening-dashboard",
+  "version": "1.0.0",
+  "description": "Dashboard for Linux Server Hardening script execution",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
